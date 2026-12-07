@@ -30,4 +30,38 @@ class child(parent):
 c1=child()
 c1.high_IQ()
 c1.hacker()
-                
+
+
+#3- Abstraction
+from abc import ABC,abstractmethod
+class ATM(ABC):
+    @abstractmethod 
+    def withdraw(self):
+        pass
+
+class JK_Bank(ATM):
+    def withdraw(self):
+        print('Cash withdrawl Success')
+customer1=JK_Bank()
+customer1.withdraw()            
+
+#Task 1
+from abc import ABC,abstractmethod
+class Payment(ABC):
+    @abstractmethod
+    def pay(self,amount):
+        pass
+    @abstractmethod
+    def refund(self,amount):
+        pass
+class BHIM(Payment):
+    def pay(self,amount):
+        print(f'The payment is recieved in BHIM pay: {amount}')
+    def refund(self, amount):    
+        print(f'The amount refunded is: {amount}  ')
+
+Sender1=BHIM()
+Sender1.pay(25000)
+Sender1.refund(1500)
+
+#Task 2
