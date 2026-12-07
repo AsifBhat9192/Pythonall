@@ -16,4 +16,18 @@ class Banking:
 
 Customer1=Banking('Enter your pin: ','Asif Bhat','027770410000256589','150000','Enter your tpin: ')
 Customer1.private()
- 
+
+#2- Inheritance
+
+#Code
+class parent:
+    def high_IQ(self):
+        print('I have high iq')
+class child(parent):
+    def hacker(self):
+        print('I am also hacker')   
+        print('I am also a tall boy')
+c1=child()
+c1.high_IQ()
+c1.hacker()
+                
