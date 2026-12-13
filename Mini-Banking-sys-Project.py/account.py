@@ -1,20 +1,39 @@
 #Account Creation
 
 class BankAccount:
-    def __init__(self,name,age,account_number,balance):
+    def __init__(self,name,age,account_number,balance,password):
         self.name=name
         self.age=age
         self.account_number=account_number
         self.balance=balance
+        self.password=password
     def display_details(self):
         print('------- Account Details -------')
         print('Account Holder: ',self.name)
         print('Age: ',self.age)
         print('Account_Number: ',self.account_number)
         print('Balance: Rs. ',self.balance)
-
-#Creating account object        
-# account1=BankAccount('Asif Ahmad Bhat',17,10001,5000)
-# account1.display_details()
-# account2=BankAccount('Adnan Gul',19,10002,15000)
-# account2.display_details()
+#Deposit money
+    def deposit(self,amount):
+       if amount>0:
+           self.balance+=amount
+           print('Deposit Successful!')
+       else:
+           print('Amount must be greater than zero.')
+#Withdraw money
+    def withdraw(self,amount):
+       if amount<=0:
+          print('Amount must be grater than zero.')
+       elif amount>self.balance:
+          print('Insufficient balance.')
+       else:
+        self.balance-=amount
+        print('Withdrawl successfull!')
+#Check balance
+    def check_balance(self):
+        print('Your current balance is Rs. ',self.balance)
+    def verify_login(self,account_number,password):
+       if self.account_number==account_number and self.password==password:
+          return True
+       else:
+          return False    
